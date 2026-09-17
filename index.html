@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WorkPulse</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="wrap">
+
+    <header class="topbar">
+      <div class="brand">
+        <svg width="22" height="18" viewBox="0 0 24 18" fill="none" aria-hidden="true">
+          <path d="M1 9H6.5L9 2L13.5 16L16.5 9H23" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <span>WorkPulse</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-ghost" id="btn-add-event" type="button">Add event</button>
+        <button class="btn btn-ghost" id="btn-new-task" type="button">New task</button>
+        <button class="btn btn-ghost btn-danger-hover" id="btn-reset" type="button" title="Clear all data">Reset</button>
+        <button class="btn btn-primary" id="btn-try-demo" type="button">Try demo</button>
+      </div>
+    </header>
+
+    <section class="greeting">
+      <h1 id="greeting-title">Good afternoon</h1>
+      <div class="subline" id="greeting-subline">Loading your schedule…</div>
+      <div class="daybar-wrap" id="daybar-wrap" hidden>
+        <div class="daybar" id="daybar"></div>
+        <div class="daybar-labels" id="daybar-labels"></div>
+      </div>
+    </section>
+
+    <div id="conflict-banner" class="conflict-banner" hidden>
+      <span id="conflict-banner-text"></span>
+      <button class="btn btn-ghost btn-sm" id="conflict-banner-fix" type="button">Reschedule it</button>
+    </div>
+
+    <div id="empty-state" class="empty-state" hidden>
+      <div class="empty-icon">
+        <svg width="34" height="28" viewBox="0 0 24 18" fill="none" aria-hidden="true">
+          <path d="M1 9H6.5L9 2L13.5 16L16.5 9H23" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+      </div>
+      <h2>Nothing scheduled yet</h2>
+      <p>Load realistic sample data to try WorkPulse in seconds, or start adding your own classes, work hours and tasks.</p>
+      <div class="empty-actions">
+        <button class="btn btn-primary" id="btn-try-demo-2" type="button">✨ Try demo</button>
+        <button class="btn btn-ghost" id="btn-add-event-2" type="button">Add your first event</button>
+      </div>
+    </div>
+
+    <div class="grid" id="main-grid" hidden>
+
+      <div class="panel" id="calendar-panel">
+        <div class="panel-head">
+          <h2>This week</h2>
+          <div class="legend">
+            <span><i class="dot" style="background:var(--class)"></i>Class</span>
+            <span><i class="dot" style="background:var(--work)"></i>Work</span>
+            <span><i class="dot" style="background:var(--meeting)"></i>Meeting</span>
+            <span><i class="dot" style="background:var(--personal)"></i>Personal</span>
+            <span><i class="dot dot-task"></i>Scheduled task</span>
+          </div>
+        </div>
+        <div class="cal-scroll">
+          <div class="cal" id="cal-grid"></div>
+        </div>
+      </div>
+
+      <div class="rail">
+
+        <div class="panel panel-pad">
+          <h2 class="card-title">Find a time</h2>
+          <form id="find-time-form" autocomplete="off">
+            <input class="task-input" id="ft-name" placeholder="What do you need to get done?" required>
+            <div class="field-row">
+              <div class="field">
+                <label for="ft-duration">Duration</label>
+                <select id="ft-duration">
+                  <option value="30">30 min</option>
+                  <option value="45">45 min</option>
+                  <option value="60" selected>1 hour</option>
+                  <option value="90">1.5 hours</option>
+                  <option value="120">2 hours</option>
+                  <option value="180">3 hours</option>
+                  <option value="240">4 hours</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="ft-deadline">Deadline</label>
+                <input type="date" id="ft-deadline">
+              </div>
+            </div>
+            <div class="field" style="margin-top:10px;">
+              <label>Priority</label>
+              <div class="prio-set" id="ft-priority" data-value="medium">
+                <button type="button" class="prio-btn" data-val="low">Low</button>
+                <button type="button" class="prio-btn active" data-val="medium">Medium</button>
+                <button type="button" class="prio-btn" data-val="high">High</button>
+              </div>
+            </div>
+            <div class="field" style="margin-top:10px;">
+              <label for="ft-preferred">Preferred time (optional)</label>
+              <select id="ft-preferred">
+                <option value="">No preference</option>
+                <option value="morning">Morning</option>
+                <option value="afternoon">Afternoon</option>
+                <option value="evening">Evening</option>
+              </select>
+            </div>
+            <button class="btn btn-primary find-btn" type="submit">Find best time</button>
+          </form>
+        </div>
+
+        <div class="rec" id="rec-block" hidden></div>
+
+        <div class="panel" id="task-list-panel">
+          <div class="panel-head">
+            <h2>Upcoming tasks</h2>
+          </div>
+          <div class="task-list" id="task-list"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Event Modal -->
+  <div class="modal-overlay" id="event-modal-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <h3 id="event-modal-title">Add event</h3>
+      <form id="event-form">
+        <input type="hidden" id="ev-id">
+        <div class="field">
+          <label for="ev-title">Title</label>
+          <input class="task-input" id="ev-title" required placeholder="e.g. Algorithms Lecture">
+        </div>
+        <div class="field-row" style="margin-top:10px;">
+          <div class="field">
+            <label for="ev-day">Day</label>
+            <select id="ev-day">
+              <option value="0">Sunday</option>
+              <option value="1">Monday</option>
+              <option value="2">Tuesday</option>
+              <option value="3">Wednesday</option>
+              <option value="4">Thursday</option>
+              <option value="5">Friday</option>
+              <option value="6">Saturday</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ev-category">Category</label>
+            <select id="ev-category">
+              <option value="class">Class</option>
+              <option value="work">Work</option>
+              <option value="meeting">Meeting</option>
+              <option value="personal">Personal</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row" style="margin-top:10px;">
+          <div class="field">
+            <label for="ev-start">Start</label>
+            <input type="time" id="ev-start" value="09:00" required>
+          </div>
+          <div class="field">
+            <label for="ev-end">End</label>
+            <input type="time" id="ev-end" value="10:00" required>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="ev-delete" hidden>Delete</button>
+          <div class="modal-actions-right">
+            <button type="button" class="btn btn-ghost" id="event-modal-cancel">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- New Task Modal -->
+  <div class="modal-overlay" id="task-modal-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <h3>New task</h3>
+      <form id="task-form">
+        <div class="field">
+          <label for="tk-name">Task name</label>
+          <input class="task-input" id="tk-name" required placeholder="e.g. Finish lab report">
+        </div>
+        <div class="field-row" style="margin-top:10px;">
+          <div class="field">
+            <label for="tk-duration">Duration</label>
+            <select id="tk-duration">
+              <option value="30">30 min</option>
+              <option value="45">45 min</option>
+              <option value="60" selected>1 hour</option>
+              <option value="90">1.5 hours</option>
+              <option value="120">2 hours</option>
+              <option value="180">3 hours</option>
+              <option value="240">4 hours</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tk-deadline">Deadline (optional)</label>
+            <input type="date" id="tk-deadline">
+          </div>
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <label>Priority</label>
+          <div class="prio-set" id="tk-priority" data-value="medium">
+            <button type="button" class="prio-btn" data-val="low">Low</button>
+            <button type="button" class="prio-btn active" data-val="medium">Medium</button>
+            <button type="button" class="prio-btn" data-val="high">High</button>
+          </div>
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <label for="tk-preferred">Preferred time (optional)</label>
+          <select id="tk-preferred">
+            <option value="">No preference</option>
+            <option value="morning">Morning</option>
+            <option value="afternoon">Afternoon</option>
+            <option value="evening">Evening</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <div class="modal-actions-right">
+            <button type="button" class="btn btn-ghost" id="task-modal-cancel">Cancel</button>
+            <button type="submit" class="btn btn-primary">Add task</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
