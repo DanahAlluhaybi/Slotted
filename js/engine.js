@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// WorkPulse scheduling engine.
+// Slotted scheduling engine.
 //
 // This is plain deterministic logic — no AI, no guessing. Given a task and the
 // user's existing weekly schedule, it computes real free time and ranks
@@ -14,10 +14,16 @@ const TIME_OF_DAY_RANGES = {
   evening: [17 * 60, 22 * 60],
 };
 
-/** Recurring events that fall on a given weekday (0=Sun..6=Sat), sorted by start. */
-function eventsForWeekday(events, weekday) {
+/**
+ * Events that land on a given calendar date: weekly-recurring events matched
+ * by weekday (the default — `recurring !== false`), plus one-time events
+ * matched by their exact `date`.
+ */
+function eventsForDate(events, date) {
+  const weekday = date.getDay();
+  const dKey = dateKey(date);
   return events
-    .filter((e) => e.day === weekday)
+    .filter((e) => (e.recurring === false ? e.date === dKey : e.day === weekday))
     .map((e) => ({ start: e.start, end: e.end, label: e.title, source: "event", category: e.category }))
     .sort((a, b) => a.start - b.start);
 }
@@ -46,9 +52,8 @@ function mergeIntervals(intervals) {
 }
 
 export function getBusyIntervals(date, events, tasks, excludeTaskId) {
-  const weekday = date.getDay();
   const dKey = dateKey(date);
-  const raw = [...eventsForWeekday(events, weekday), ...scheduledBlocksForDate(tasks, dKey, excludeTaskId)];
+  const raw = [...eventsForDate(events, date), ...scheduledBlocksForDate(tasks, dKey, excludeTaskId)];
   return mergeIntervals(raw);
 }
 
@@ -212,8 +217,7 @@ export function findConflicts(tasks, events) {
   for (const task of tasks) {
     if (!task.scheduled) continue;
     const date = dateOnly(new Date(task.scheduled.dateKey));
-    const weekday = date.getDay();
-    const dayEvents = eventsForWeekday(events, weekday);
+    const dayEvents = eventsForDate(events, date);
     const overlaps = dayEvents.some(
       (ev) => task.scheduled.start < ev.end && task.scheduled.end > ev.start
     );

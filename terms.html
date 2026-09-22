@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Terms &amp; Conditions — Slotted</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/auth.css">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("workpulse.theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<button class="theme-toggle" id="btn-theme-toggle" type="button" title="Toggle theme" aria-label="Toggle light/dark theme" style="position:fixed; top:18px; right:18px; z-index:20;"></button>
+
+<div class="doc-shell">
+  <a class="auth-back" href="signup.html">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12L11 6M5 12L11 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Back
+  </a>
+
+  <h1>Terms &amp; Conditions</h1>
+  <p class="doc-updated">Last updated: September 2026</p>
+
+  <p>These terms cover your use of Slotted (the "Service"). By creating an account or using the Service, you agree to them.</p>
+
+  <h2>1. The Service</h2>
+  <p>Slotted helps you track fixed commitments (work, meetings, personal time) and schedule tasks around them. You can use it without an account in local/demo mode, or create an account to sync your schedule across sessions.</p>
+
+  <h2>2. Your account</h2>
+  <p>You're responsible for the accuracy of the information you provide and for keeping your password secure. You must be able to form a binding agreement to create an account. Let us know if you believe your account has been accessed without your permission.</p>
+
+  <h2>3. Your data</h2>
+  <p>Events, tasks and schedule data you enter belong to you. They're stored so the Service can display and schedule around them, and are only ever readable by your own account — see our data-privacy note below. You can delete your data at any time from within the app.</p>
+
+  <h2>4. Acceptable use</h2>
+  <ul>
+    <li>Don't use the Service to store or transmit unlawful content.</li>
+    <li>Don't attempt to disrupt, reverse-engineer, or gain unauthorized access to the Service.</li>
+    <li>Don't use automated means to scrape or overload the Service.</li>
+  </ul>
+
+  <h2>5. Third-party services</h2>
+  <p>Account sync is provided using Supabase for authentication and data storage. Their handling of data you provide is governed by their own terms, in addition to this policy.</p>
+
+  <h2>6. Availability &amp; changes</h2>
+  <p>Slotted is provided "as is," without guarantee of uninterrupted availability. Features, and these terms, may change over time; continued use after a change means you accept the update.</p>
+
+  <h2>7. Limitation of liability</h2>
+  <p>To the extent permitted by law, the Service is provided without warranties of any kind, and we aren't liable for indirect or consequential damages arising from your use of it. Nothing here limits liability where it cannot legally be limited.</p>
+
+  <h2>8. Termination</h2>
+  <p>You may stop using the Service and delete your account at any time. We may suspend accounts that violate these terms.</p>
+
+  <h2>9. Contact</h2>
+  <p>Questions about these terms can be sent to the address you signed up with, or however Slotted's team has shared with you.</p>
+
+  <div class="doc-note">
+    This is a standard, general-purpose template meant as a reasonable starting point — not legal advice, and not reviewed by a lawyer for any specific jurisdiction or business. Have it reviewed before relying on it for a live product with real users.
+  </div>
+</div>
+
+<script>
+  (function () {
+    function getSystemTheme() {
+      return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    function getStoredTheme() {
+      try { return localStorage.getItem("workpulse.theme"); } catch (e) { return null; }
+    }
+    function setStoredTheme(t) {
+      try { localStorage.setItem("workpulse.theme", t); } catch (e) {}
+    }
+    function sunIcon() {
+      return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 2V4.5M12 19.5V22M4.2 4.2L6 6M18 18L19.8 19.8M2 12H4.5M19.5 12H22M4.2 19.8L6 18M18 6L19.8 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    }
+    function moonIcon() {
+      return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+    }
+    var btn = document.getElementById("btn-theme-toggle");
+    function update() {
+      var effective = getStoredTheme() || getSystemTheme();
+      btn.innerHTML = effective === "dark" ? sunIcon() : moonIcon();
+      btn.title = effective === "dark" ? "Switch to light mode" : "Switch to dark mode";
+    }
+    btn.addEventListener("click", function () {
+      var current = getStoredTheme() || getSystemTheme();
+      var next = current === "dark" ? "light" : "dark";
+      setStoredTheme(next);
+      document.documentElement.setAttribute("data-theme", next);
+      update();
+    });
+    update();
+  })();
+</script>
+</body>
+</html>

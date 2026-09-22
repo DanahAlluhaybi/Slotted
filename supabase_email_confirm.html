@@ -1,0 +1,31 @@
+<!--
+  Slotted — "Confirm signup" email template.
+  Paste this into: Supabase Dashboard → Authentication → Email Templates
+  → "Confirm signup" → replace the message body → Save.
+
+  {{ .Data.full_name }} pulls the name typed at signup (Slotted always
+  sends one, even if it just falls back to the part of the email before @).
+-->
+<div style="background-color:#FCFBF7;padding:40px 20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <div style="max-width:440px;margin:0 auto;background:#FFFFFF;border:1px solid #ECE8DC;border-radius:22px;padding:36px 32px;">
+    <div style="margin-bottom:26px;">
+      <span style="font-size:19px;font-weight:700;color:#2B2A26;letter-spacing:-0.02em;">Slotted</span>
+    </div>
+    <h1 style="font-size:20px;font-weight:700;color:#2B2A26;margin:0 0 12px;line-height:1.3;">
+      Hi {{ .Data.full_name }},
+    </h1>
+    <p style="font-size:15px;line-height:1.6;color:#6B6656;margin:0 0 28px;">
+      Confirm your email to finish setting up your Slotted account — once
+      it's confirmed, your schedule and tasks are saved under your name and
+      synced wherever you sign in.
+    </p>
+    <a href="{{ .ConfirmationURL }}"
+       style="display:inline-block;background:#357259;color:#FFFFFF;text-decoration:none;
+              font-weight:600;font-size:15px;padding:12px 28px;border-radius:999px;">
+      Confirm email address
+    </a>
+    <p style="font-size:13px;color:#B0AB9B;margin:30px 0 0;line-height:1.5;">
+      If you didn't create a Slotted account, you can safely ignore this email.
+    </p>
+  </div>
+</div>

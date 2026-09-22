@@ -93,3 +93,11 @@ export function uid(prefix = "id") {
 export function clamp(n, min, max) {
   return Math.max(min, Math.min(max, n));
 }
+
+// Next date on/after `fromDate` that falls on `weekday` (0=Sun..6=Sat).
+// Used for recurring tasks — "the next Friday from here", inclusive of today.
+export function nextOccurrence(fromDate, weekday) {
+  const from = dateOnly(fromDate);
+  const diff = (weekday - from.getDay() + 7) % 7;
+  return addDays(from, diff);
+}

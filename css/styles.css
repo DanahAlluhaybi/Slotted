@@ -1,51 +1,132 @@
 :root {
-  --bg: #FAFAFA;
+  /* "Clearing" — occupied time is canopy (solid, layered), open time is a
+     clearing in it, and the accent below is what finds that clearing:
+     a deep pine-sage rather than a bright one, because at this lightness
+     it still clears 4.5:1 as small text everywhere the old blurple used
+     to sit (buttons, badges, links) — see the contrast notes below. */
+  --bg: #F7F5EC;
   --surface: #FFFFFF;
-  --surface-2: #F3F3F4;
-  --border: #E8E8EA;
-  --border-strong: #D7D7DB;
-  --ink: #151517;
-  --ink-muted: #6C6C73;
-  --ink-faint: #ACACB1;
-  --accent: #FF4438;
-  --accent-tint: #FFEEEC;
+  --surface-2: #EDEEDF;
+  --border: rgba(38,43,30,.12);
+  --border-strong: rgba(38,43,30,.20);
+  --ink: #262B1E;
+  --ink-muted: #676D5A;
+  /* #6F7561 — the same "faint tier, still legible as text" tradeoff the
+     original made at #736EA2 (~4.3:1 on bg): a fully AA-safe faint tone
+     would read as ink-muted's twin, so this stays one notch under 4.5:1
+     on purpose, same as it always has. */
+  --ink-faint: #6F7561;
+  /* #357259, not the airier #6FA085 from the early mockups — that one
+     reads beautifully as a swatch but fails 3:1 as small text (2.7:1).
+     This hits 5.2:1 on bg / 4.7:1 on its own tint, so the exact same
+     value can be a button fill, a link, a badge and an icon color, the
+     way the old accent token was, without a second "text-safe" variant. */
+  --accent: #357259;
+  --accent-tint: #E3EDE6;
   --accent-ink: #FFFFFF;
-  --class: #2F6FED;      --class-tint: #EBF2FE;
-  --work: #B27916;       --work-tint: #FAF1DF;
-  --meeting: #128572;    --meeting-tint: #E4F4F0;
-  --personal: #6E62CF;   --personal-tint: #EFEDFB;
-  --radius-sm: 10px;
-  --radius-md: 14px;
+  /* Gold, kept rare — the "light finding the clearing" color. #946018
+     is the text-safe amber used for small UI text (badges, the now-line
+     label); #D89A3C is the brighter, purely-graphic gold reserved for
+     the mark's checkmark and the best-slot glow, where nothing needs to
+     read it as text. */
+  --accent2: #946018;
+  --accent2-tint: #F7EAD3;
+  --gold: #D89A3C;
+  /* Fixed-dark surface: deliberately does NOT flip with the theme, for
+     "always dark" statement sections (marketing final-CTA, a featured
+     bento card) that should read the same in light and dark mode. */
+  --ink-invert: #171A12;
+  --ink-invert-ink: #F7F5EC;
+  --ink-invert-muted: #C7CBB9;
+  --ink-invert-faint: #8B9179;
+  /* Category colors, each tuned to ~4.5:1+ as text on its own tint —
+     Fixed deliberately reuses the accent sage (it's foundational time,
+     the same way the accent itself is foundational to the UI). */
+  --fixed: #357259;      --fixed-tint: #E3EDE6;
+  --work: #96521D;       --work-tint: #F8E9DC;
+  --meeting: #296569;    --meeting-tint: #DFEEEF;
+  --personal: #764A80;   --personal-tint: #F0E5F1;
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --shadow-panel: 0 2px 8px rgba(38,43,30,.05), 0 20px 48px rgba(38,43,30,.09);
   --ease: cubic-bezier(.22,1,.36,1);
+  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
 }
 
+/* Dark palette: a warm, mossy near-black rather than a flipped-invert grey,
+   so dark mode reads as its own "moonlit clearing" instead of a generic
+   dark theme. Applies automatically to OS dark mode, unless the person
+   picks a theme explicitly (see .theme-toggle in app.js), in which case
+   [data-theme] below wins either direction. */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0F0F11;
-    --surface: #17171A;
-    --surface-2: #1D1D20;
-    --border: #28282C;
-    --border-strong: #39393F;
-    --ink: #F1F1F2;
-    --ink-muted: #9C9CA3;
-    --ink-faint: #5B5B60;
-    --accent: #FF5C50;
-    --accent-tint: #301715;
-    --accent-ink: #0F0F11;
-    --class: #5C93F2;      --class-tint: #182338;
-    --work: #D2A24A;       --work-tint: #2C2413;
-    --meeting: #3FB79E;    --meeting-tint: #112D27;
-    --personal: #9C90E4;   --personal-tint: #221E38;
+  :root:not([data-theme="light"]) {
+    --bg: #171A12;
+    --surface: #212617;
+    --surface-2: #1E2317;
+    --border: rgba(237,233,221,.14);
+    --border-strong: rgba(237,233,221,.22);
+    --ink: #EDE9DD;
+    --ink-muted: #A6AC96;
+    --ink-faint: #82886F;
+    --accent: #8FC29F;
+    --accent-tint: #212B22;
+    --accent-ink: #171A12;
+    --accent2: #E3A85C;
+    --accent2-tint: #332813;
+    --gold: #F0C36B;
+    --fixed: #8FC29F;      --fixed-tint: #212B22;
+    --work: #DDA05F;       --work-tint: #2E2313;
+    --meeting: #7FBFC2;    --meeting-tint: #17272A;
+    --personal: #C39FCB;   --personal-tint: #241B29;
+    --shadow-panel: 0 2px 8px rgba(0,0,0,.3), 0 20px 48px rgba(0,0,0,.4);
   }
+}
+:root[data-theme="dark"] {
+  --bg: #171A12;
+  --surface: #212617;
+  --surface-2: #1E2317;
+  --border: rgba(237,233,221,.14);
+  --border-strong: rgba(237,233,221,.22);
+  --ink: #EDE9DD;
+  --ink-muted: #A6AC96;
+  --ink-faint: #82886F;
+  --accent: #8FC29F;
+  --accent-tint: #212B22;
+  --accent-ink: #171A12;
+  --accent2: #E3A85C;
+  --accent2-tint: #332813;
+  --gold: #F0C36B;
+  --fixed: #8FC29F;      --fixed-tint: #212B22;
+  --work: #DDA05F;       --work-tint: #2E2313;
+  --meeting: #7FBFC2;    --meeting-tint: #17272A;
+  --personal: #C39FCB;   --personal-tint: #241B29;
+  --shadow-panel: 0 2px 8px rgba(0,0,0,.3), 0 20px 48px rgba(0,0,0,.4);
 }
 
 * { box-sizing: border-box; }
 html, body { height: 100%; }
+a { color: inherit; text-decoration: none; }
+
+/* Visible keyboard-focus ring everywhere (WCAG 2.4.7) — mouse/touch users
+   never see it, :focus-visible skips the ring for pointer interaction. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.theme-toggle:focus-visible, .account-chip:focus-visible, .icon-btn:focus-visible {
+  outline-offset: 3px;
+}
 body {
   margin: 0;
-  background: var(--bg);
+  /* The dot-grid is the clearing's texture, not the accent's — it stays
+     legible at the same faint density in both themes because it's tied
+     to ink, not to whichever accent happens to be active. */
+  background:
+    radial-gradient(color-mix(in srgb, var(--ink) 7%, transparent) 1.3px, transparent 1.3px) 0 0 / 22px 22px,
+    var(--bg);
   color: var(--ink);
-  font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   transition: background .25s var(--ease), color .25s var(--ease);
 }
@@ -55,13 +136,13 @@ body {
   padding-inline: clamp(16px, 4vw, 44px);
   padding-block: 26px 64px;
 }
-.mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+.mono { font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif; font-variant-numeric: tabular-nums; font-weight: 600; }
 [hidden] { display: none !important; }
 
 /* ---------- topbar ---------- */
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 34px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 9px; }
-.brand span { font-weight: 700; font-size: 1.14rem; letter-spacing: -0.02em; }
+.brand span { font-family: var(--font-display); font-weight: 800; font-size: 1.14rem; letter-spacing: -0.02em; }
 .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
 .btn {
@@ -69,7 +150,7 @@ body {
   border-radius: 999px; padding: 9px 16px; font-size: 0.85rem; font-weight: 600;
   cursor: pointer; border: 1px solid transparent; white-space: nowrap;
   transition: transform .12s var(--ease), opacity .15s var(--ease), border-color .15s var(--ease), background .15s var(--ease), box-shadow .15s var(--ease);
-  font-family: 'Instrument Sans', sans-serif;
+  font-family: 'Manrope', sans-serif;
   -webkit-tap-highlight-color: transparent;
 }
 .btn:active { transform: scale(.96); }
@@ -83,15 +164,15 @@ body {
 
 /* ---------- greeting ---------- */
 .greeting { margin-bottom: 26px; animation: fadeUp .5s var(--ease); }
-.greeting h1 { font-weight: 700; font-size: clamp(1.35rem, 2.1vw, 1.6rem); margin: 0 0 5px; letter-spacing: -0.02em; }
+.greeting h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.35rem, 2.1vw, 1.6rem); margin: 0 0 5px; letter-spacing: -0.02em; }
 .greeting .subline { color: var(--ink-muted); font-size: 0.88rem; margin-bottom: 18px; }
 .greeting .subline b { color: var(--ink); font-weight: 600; }
 
 .daybar-wrap { animation: fadeUp .6s var(--ease) .05s backwards; }
-.daybar { position: relative; height: 8px; border-radius: 999px; overflow: hidden; display: flex; background: var(--surface-2); }
+.daybar { position: relative; height: 10px; border-radius: 999px; overflow: hidden; display: flex; background: var(--surface-2); }
 .daybar i { height: 100%; display: block; transform: scaleX(0); transform-origin: left; animation: growBar .7s var(--ease) forwards; }
 .daybar .now-marker { position: absolute; top: -3px; width: 2px; height: 14px; background: var(--ink); border-radius: 1px; opacity: 0; animation: fadeIn .3s var(--ease) .6s forwards; }
-.daybar-labels { display: flex; justify-content: space-between; margin-top: 6px; font-size: 0.68rem; color: var(--ink-faint); font-family: 'IBM Plex Mono'; }
+.daybar-labels { display: flex; justify-content: space-between; margin-top: 6px; font-size: 0.68rem; color: var(--ink-faint); font-family: 'Manrope'; font-variant-numeric: tabular-nums; font-weight: 600; }
 
 @keyframes growBar { to { transform: scaleX(1); } }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
@@ -108,23 +189,33 @@ body {
 
 /* ---------- empty state ---------- */
 .empty-state {
+  position: relative; overflow: hidden;
   text-align: center; padding: 70px 20px; border: 1.5px dashed var(--border-strong);
   border-radius: var(--radius-md); animation: fadeUp .4s var(--ease);
 }
+.empty-state::before {
+  content: "["; position: absolute; top: -40px; left: -10px; font-family: var(--font-display);
+  font-weight: 800; font-size: 220px; line-height: 1; color: var(--accent); opacity: .06; pointer-events: none;
+}
+.empty-state::after {
+  content: "]"; position: absolute; bottom: -60px; right: -10px; font-family: var(--font-display);
+  font-weight: 800; font-size: 220px; line-height: 1; color: var(--accent2); opacity: .07; pointer-events: none;
+}
+.empty-state > * { position: relative; }
 .empty-icon { margin-bottom: 14px; display: flex; justify-content: center; }
-.empty-state h2 { font-size: 1.15rem; margin: 0 0 8px; }
+.empty-state h2 { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; margin: 0 0 8px; }
 .empty-state p { color: var(--ink-muted); font-size: .9rem; max-width: 420px; margin: 0 auto 22px; }
 .empty-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
 /* ---------- layout ---------- */
 .grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); gap: 20px; align-items: start; }
-@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
 
-.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); animation: fadeUp .45s var(--ease); transition: background .25s var(--ease), border-color .25s var(--ease); }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-panel); animation: fadeUp .45s var(--ease); transition: background .25s var(--ease), border-color .25s var(--ease); }
 .panel-pad { padding: 20px; }
 .panel-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px 13px; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 8px; }
-.panel-head h2 { font-weight: 700; font-size: 0.98rem; margin: 0; letter-spacing: -0.01em; }
-.card-title { font-size: 0.95rem; font-weight: 700; margin: 0 0 13px; letter-spacing: -0.01em; }
+.panel-head h2 { font-family: var(--font-display); font-weight: 700; font-size: 0.98rem; margin: 0; letter-spacing: -0.01em; }
+.card-title { font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; margin: 0 0 13px; letter-spacing: -0.01em; }
 .legend { display: flex; gap: 12px; flex-wrap: wrap; }
 .legend span { display: inline-flex; align-items: center; gap: 5px; font-size: 0.73rem; color: var(--ink-muted); }
 .dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
@@ -140,26 +231,54 @@ body {
 .cal-corner { border-bottom: 1px solid var(--border); }
 
 .cal-hours { position: relative; }
-.hr-label { position: absolute; right: 6px; transform: translateY(-50%); font-size: 0.62rem; color: var(--ink-faint); font-family: 'IBM Plex Mono'; white-space: nowrap; }
+.hr-label { position: absolute; right: 6px; transform: translateY(-50%); font-size: 0.62rem; color: var(--ink-faint); font-family: 'Manrope'; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
 
-.cal-col { position: relative; border-left: 1px solid var(--border); cursor: pointer; }
-.cal-col:hover { background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
-.cal-body { position: relative; height: 460px; }
+.cal-col { position: relative; border-left: 1px solid var(--border); }
+.cal-col:hover .cal-body { background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
+/* Open time isn't "nothing here yet" — it's a clearing, so it carries the
+   same faint dot texture as the page itself instead of flat panel-white. */
+.cal-body {
+  position: relative; height: 460px; cursor: pointer;
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 6%, transparent) 1.1px, transparent 1.1px);
+  background-size: 15px 15px;
+}
+/* Keyboard-only entry point: a day column's "click empty space to add" has
+   no keyboard equivalent, so tabbing here reveals a real button instead. */
+.cal-add-btn {
+  position: absolute; top: 2px; left: 2px; right: 2px; z-index: 3;
+  font-size: 0.68rem; font-weight: 600; padding: 4px 6px; border-radius: 8px;
+  border: 1px dashed var(--border-strong); background: var(--surface); color: var(--ink-muted);
+  cursor: pointer; clip: rect(0 0 0 0); clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden;
+  white-space: nowrap;
+}
+.cal-add-btn:focus-visible {
+  clip: auto; clip-path: none; width: auto; height: auto; overflow: visible;
+}
 
 .ev {
-  position: absolute; left: 3px; right: 3px; border-radius: 8px; padding: 6px 8px; font-size: 0.7rem; line-height: 1.25;
+  position: absolute; left: 3px; right: 3px; border-radius: 12px; padding: 6px 8px; font-size: 0.7rem; line-height: 1.25;
   overflow: hidden; cursor: pointer; transition: transform .15s var(--ease), box-shadow .15s var(--ease);
   opacity: 0; transform: translateY(4px) scale(.98); animation: evIn .35s var(--ease) forwards;
 }
 .ev:hover { transform: translateY(-1px) scale(1.015); box-shadow: 0 6px 16px -8px rgba(0,0,0,.18); z-index: 2; }
 .ev .t { font-weight: 600; display: block; }
-.ev .m { font-family: 'IBM Plex Mono'; font-size: 0.62rem; opacity: .75; display: block; margin-top: 2px; }
-.ev.class { background: var(--class-tint); color: var(--class); }
+.ev .m { font-family: 'Manrope'; font-variant-numeric: tabular-nums; font-weight: 600; font-size: 0.62rem; opacity: .75; display: block; margin-top: 2px; }
+.ev.fixed { background: var(--fixed-tint); color: var(--fixed); }
 .ev.work { background: var(--work-tint); color: var(--work); }
 .ev.meeting { background: var(--meeting-tint); color: var(--meeting); }
 .ev.personal { background: var(--personal-tint); color: var(--personal); }
 .ev.task { background: var(--surface); color: var(--accent); border: 1.5px dashed var(--accent); }
+.ev.one-time { border-style: dashed; border-width: 1.5px; border-color: color-mix(in srgb, currentColor 55%, transparent); }
 @keyframes evIn { to { opacity: 1; transform: translateY(0) scale(1); } }
+
+/* Live "now" marker — a line across today's column plus a time label in the
+   hour gutter, so the week view always shows where "now" actually is. */
+.cal-now-line { position: absolute; left: 0; right: 0; height: 0; border-top: 2px solid var(--accent2); z-index: 4; pointer-events: none; }
+.cal-now-line::before {
+  content: ""; position: absolute; left: -4px; top: -4px; width: 8px; height: 8px;
+  border-radius: 50%; background: var(--accent2);
+}
+.hr-label.now-time { color: var(--accent2); font-weight: 800; z-index: 5; }
 
 /* ---------- right rail ---------- */
 .rail { display: flex; flex-direction: column; gap: 22px; }
@@ -168,7 +287,7 @@ body {
 .field { flex: 1; min-width: 112px; display: flex; flex-direction: column; gap: 5px; }
 .field label { font-size: 0.68rem; color: var(--ink-muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
 .field input, .field select {
-  font-family: 'Instrument Sans'; border: 1px solid var(--border); background: var(--surface-2);
+  font-family: 'Manrope'; border: 1px solid var(--border); background: var(--surface-2);
   border-radius: var(--radius-sm); padding: 8px 10px; font-size: 0.85rem; color: var(--ink);
   transition: border-color .15s var(--ease), box-shadow .15s var(--ease);
 }
@@ -178,24 +297,58 @@ body {
 .task-input {
   width: 100%; border: 1px solid var(--border); background: var(--surface-2); border-radius: var(--radius-sm);
   padding: 10px 12px; font-size: 0.88rem; color: var(--ink); margin-bottom: 11px; font-weight: 500;
-  transition: border-color .15s var(--ease), box-shadow .15s var(--ease); font-family: 'Instrument Sans';
+  transition: border-color .15s var(--ease), box-shadow .15s var(--ease); font-family: 'Manrope';
 }
+.chk-row {
+  display: flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 600; color: var(--ink);
+  cursor: pointer; user-select: none;
+}
+.chk-row input[type="checkbox"] {
+  appearance: none; width: 17px; height: 17px; border-radius: 5px; border: 1.5px solid var(--border-strong);
+  background: var(--surface-2); cursor: pointer; flex: none; position: relative; transition: all .15s var(--ease);
+}
+.chk-row input[type="checkbox"]:checked { background: var(--accent); border-color: var(--accent); }
+.chk-row input[type="checkbox"]:checked::after {
+  content: ""; position: absolute; left: 5px; top: 1.5px; width: 4px; height: 9px;
+  border: solid var(--accent-ink); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.chk-row input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .prio-set { display: flex; gap: 6px; }
 .prio-btn {
   flex: 1; text-align: center; padding: 7px 4px; border-radius: var(--radius-sm); border: 1px solid var(--border);
   font-size: 0.75rem; font-weight: 600; color: var(--ink-muted); background: var(--surface-2); cursor: pointer;
-  transition: all .15s var(--ease); font-family: 'Instrument Sans';
+  transition: all .15s var(--ease); font-family: 'Manrope';
 }
 .prio-btn.active { background: var(--accent-tint); color: var(--accent); border-color: var(--accent); }
 .find-btn { width: 100%; justify-content: center; margin-top: 13px; padding: 11px; font-size: 0.88rem; }
 
 /* ---------- recommendation ---------- */
-.rec { padding: 16px 18px; animation: recIn .4s var(--ease); }
+/* The one moment the product exists for: light finding the clearing. A
+   soft gold glow sits behind the card (::before) — not a flat highlight,
+   something that looks like it's arriving — while the sage tint and
+   bracket glyph (::after) keep it visually part of the same family as
+   every other panel. */
+.rec {
+  position: relative; overflow: hidden; padding: 16px 18px; animation: recIn .4s var(--ease);
+  background: var(--accent-tint); border-radius: var(--radius-md);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent) inset;
+}
+.rec::before {
+  content: ""; position: absolute; top: -60%; right: -30%; width: 260px; height: 260px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--gold) 40%, transparent), transparent 72%);
+  pointer-events: none; animation: recGlow 3.6s ease-in-out infinite;
+}
+.rec::after {
+  content: "]"; position: absolute; top: -34px; right: -14px; font-family: var(--font-display);
+  font-weight: 800; font-size: 150px; line-height: 1; color: var(--accent); opacity: .08; pointer-events: none;
+}
+.rec > * { position: relative; }
 @keyframes recIn { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
-.rec-eyebrow { display: flex; align-items: center; gap: 6px; font-size: 0.7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+@keyframes recGlow { 0%, 100% { opacity: .7; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
+.rec-eyebrow { display: flex; align-items: center; gap: 6px; font-size: 0.7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent2); margin-bottom: 10px; }
 .rec-time-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .rec-day { font-weight: 700; font-size: 1.05rem; color: var(--ink-muted); }
-.rec-time { font-family: 'IBM Plex Mono'; font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; }
+.rec-time { font-family: var(--font-display); font-variant-numeric: tabular-nums; font-weight: 800; font-size: 1.6rem; letter-spacing: -0.01em; }
 .rec-task { font-size: 0.82rem; color: var(--ink-muted); margin-top: 10px; }
 .rec-task b { color: var(--ink); font-weight: 600; }
 .rec-empty { font-size: .88rem; color: var(--ink-muted); }
@@ -206,13 +359,13 @@ body {
 .alts-label { font-size: 0.68rem; color: var(--ink-muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
 .alt-row { display: flex; gap: 8px; flex-wrap: wrap; }
 .alt-chip {
-  border: 1px solid var(--border); background: var(--surface-2); border-radius: var(--radius-sm);
-  padding: 7px 11px; font-size: 0.78rem; cursor: pointer; transition: all .15s var(--ease);
+  font: inherit; border: 1px solid var(--border); background: var(--surface-2); border-radius: var(--radius-sm);
+  padding: 7px 11px; font-size: 0.78rem; color: var(--ink); cursor: pointer; transition: all .15s var(--ease);
 }
 .alt-chip:hover { border-color: var(--accent); }
 .alt-chip.selected { border-color: var(--accent); background: var(--accent-tint); }
 .alt-chip .d { color: var(--ink-muted); }
-.alt-chip .t { font-family: 'IBM Plex Mono'; font-weight: 600; color: var(--ink); }
+.alt-chip .t { font-family: 'Manrope'; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink); }
 .alt-more { background: none; border: none; color: var(--ink-muted); font-size: .78rem; text-decoration: underline; cursor: pointer; padding: 7px 4px; }
 .accept-row { display: flex; gap: 8px; margin-top: 16px; }
 .accept-row .btn { flex: 1; }
@@ -225,7 +378,16 @@ body {
 }
 .task-item:last-child { border-bottom: none; }
 .task-item:hover { background: var(--surface-2); }
-.task-name { font-weight: 600; font-size: 0.87rem; margin-bottom: 5px; letter-spacing: -0.005em; }
+.task-row { display: flex; align-items: flex-start; gap: 10px; }
+.task-icon-chip {
+  flex: none; width: 26px; height: 26px; border-radius: 9px; display: flex; align-items: center;
+  justify-content: center; margin-top: 1px;
+}
+.task-icon-chip.conflict { background: var(--accent-tint); color: var(--accent); }
+.task-icon-chip.scheduled { background: var(--meeting-tint); color: var(--meeting); }
+.task-icon-chip.pending { background: var(--accent2-tint); color: var(--accent2); }
+.task-name { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 0.87rem; margin-bottom: 5px; letter-spacing: -0.005em; }
+.recur-badge { display: inline-flex; color: var(--accent); flex: none; opacity: .85; }
 .task-meta { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; font-size: 0.73rem; color: var(--ink-muted); }
 .pill { border-radius: 999px; padding: 2px 8px; font-weight: 600; font-size: 0.66rem; letter-spacing: .02em; }
 .pill.high { background: var(--accent-tint); color: var(--accent); }
@@ -259,7 +421,7 @@ body {
   max-height: 90vh; overflow-y: auto;
 }
 @keyframes modalIn { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
-.modal h3 { margin: 0 0 16px; font-size: 1.1rem; letter-spacing: -0.01em; }
+.modal h3 { font-family: var(--font-display); font-weight: 700; margin: 0 0 16px; font-size: 1.1rem; letter-spacing: -0.01em; }
 .modal-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; gap: 10px; }
 .modal-actions-right { display: flex; gap: 8px; margin-left: auto; }
 
@@ -271,6 +433,53 @@ body {
   animation: toastIn .35s var(--ease);
 }
 @keyframes toastIn { from { opacity: 0; transform: translateX(-50%) translateY(10px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+
+/* ---------- theme toggle ---------- */
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px;
+  border-radius: 999px; border: 1px solid var(--border-strong); background: transparent; color: var(--ink);
+  cursor: pointer; transition: background .15s var(--ease), transform .15s var(--ease); flex: none;
+}
+.theme-toggle:hover { background: var(--surface-2); }
+.theme-toggle:active { transform: scale(.92); }
+
+/* ---------- account ---------- */
+.account-area { display: flex; align-items: center; gap: 8px; }
+.account-chip-wrap { position: relative; }
+.account-chip {
+  display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; padding: 5px 14px 5px 5px;
+  border: 1px solid var(--border-strong); background: transparent; cursor: pointer; font-family: 'Manrope';
+  font-size: 0.83rem; font-weight: 600; color: var(--ink); transition: background .15s var(--ease);
+}
+.account-chip:hover { background: var(--surface-2); }
+.account-avatar {
+  width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--accent-ink);
+  display: inline-flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; flex: none;
+}
+.account-menu {
+  position: absolute; top: calc(100% + 6px); right: 0; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); box-shadow: var(--shadow-panel); min-width: 140px; padding: 6px; z-index: 40;
+  animation: modalIn .18s var(--ease);
+}
+.account-menu-item {
+  display: block; width: 100%; text-align: left; background: none; border: none; padding: 8px 10px;
+  border-radius: 8px; font-size: 0.83rem; font-family: 'Manrope'; color: var(--ink); cursor: pointer;
+}
+.account-menu-item:hover { background: var(--surface-2); }
+
+/* ---------- auth modal ---------- */
+.auth-tabs { display: flex; gap: 4px; background: var(--surface-2); border-radius: 999px; padding: 4px; margin-bottom: 18px; }
+.auth-tab {
+  flex: 1; text-align: center; padding: 8px 10px; border-radius: 999px; border: none; background: transparent;
+  font-family: 'Manrope'; font-size: 0.82rem; font-weight: 600; color: var(--ink-muted); cursor: pointer;
+  transition: all .15s var(--ease);
+}
+.auth-tab.active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-panel); }
+.auth-error {
+  background: var(--accent-tint); color: var(--accent); border-radius: var(--radius-sm); padding: 9px 12px;
+  font-size: 0.82rem; font-weight: 600; margin-top: 4px;
+}
+.auth-hint { font-size: 0.76rem; color: var(--ink-faint); margin: -6px 0 2px; line-height: 1.5; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }

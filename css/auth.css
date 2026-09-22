@@ -1,0 +1,110 @@
+/* Standalone auth pages (sign in, create account, forgot/reset password,
+   terms) — layered on top of styles.css's tokens + reset.
+
+   One balanced, centered composition on a single ground, not a split
+   panel — the person said the old two-column "dark brand panel / light
+   form" shell read as unbalanced and uncomfortable to look at. Everything
+   here sits on the same page texture as the rest of the app; the only
+   "panel" is the card holding the form itself. */
+
+.auth-page {
+  min-height: 100%; position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  padding: clamp(28px, 6vw, 64px) 20px;
+}
+
+/* Two soft, low-opacity shapes — atmosphere, not decoration competing for
+   attention. Same idea as the Concept board: light finding a clearing. */
+.auth-atmosphere { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.auth-atmosphere svg { position: absolute; }
+.auth-atmosphere .a1 { top: -160px; left: -160px; opacity: .5; }
+.auth-atmosphere .a2 { bottom: -170px; right: -170px; opacity: .5; }
+
+.auth-center { position: relative; z-index: 1; width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; }
+
+.auth-brand { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 22px; }
+.auth-brand span { font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; color: var(--ink); }
+
+/* ---------- card ---------- */
+.auth-card {
+  width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+  box-shadow: var(--shadow-panel); padding: clamp(26px, 4vw, 36px); box-sizing: border-box;
+}
+.auth-card-head { margin-bottom: 24px; text-align: center; }
+.auth-card-head h1 { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; letter-spacing: -0.02em; margin: 0 0 6px; }
+.auth-card-head p { font-size: 0.85rem; color: var(--ink-muted); margin: 0; }
+
+/* Value-prop bullets (sign in / create account only) — the old side panel's
+   content, now a quiet row under the card instead of a competing column. */
+.auth-points { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.auth-points li { display: flex; align-items: flex-start; gap: 9px; font-size: 0.8rem; color: var(--ink-muted); }
+.auth-points svg { flex: none; margin-top: 2px; color: var(--accent); }
+
+.auth-foot { position: relative; z-index: 1; margin-top: 26px; font-size: 0.76rem; color: var(--ink-faint); text-align: center; }
+
+.auth-card form { display: flex; flex-direction: column; }
+.auth-card .field { margin-bottom: 14px; }
+.auth-card .field label { display: block; font-size: 0.72rem; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+.auth-card .task-input { margin-bottom: 0; }
+
+.auth-card form { display: flex; flex-direction: column; }
+.auth-card .field { margin-bottom: 14px; }
+.auth-card .field label { display: block; font-size: 0.72rem; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+.auth-card .task-input { margin-bottom: 0; }
+
+.auth-row-between { display: flex; align-items: center; justify-content: space-between; margin: 2px 0 18px; font-size: 0.78rem; }
+.auth-row-between a { color: var(--accent); font-weight: 600; }
+.auth-row-between a:hover { text-decoration: underline; }
+
+.auth-terms-row { display: flex; align-items: flex-start; gap: 9px; margin: 4px 0 18px; }
+.auth-terms-row input[type="checkbox"] {
+  appearance: none; width: 17px; height: 17px; margin-top: 1px; border-radius: 5px; border: 1.5px solid var(--border-strong);
+  background: var(--surface-2); cursor: pointer; flex: none; position: relative; transition: all .15s var(--ease);
+}
+.auth-terms-row input[type="checkbox"]:checked { background: var(--accent); border-color: var(--accent); }
+.auth-terms-row input[type="checkbox"]:checked::after {
+  content: ""; position: absolute; left: 5px; top: 1.5px; width: 4px; height: 9px;
+  border: solid var(--accent-ink); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.auth-terms-row input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.auth-terms-row label { font-size: 0.8rem; color: var(--ink-muted); line-height: 1.5; cursor: pointer; }
+.auth-terms-row a { color: var(--accent); font-weight: 600; }
+.auth-terms-row a:hover { text-decoration: underline; }
+
+.auth-submit { width: 100%; justify-content: center; padding: 12px; font-size: 0.92rem; margin-top: 4px; }
+.auth-hint { font-size: 0.76rem; color: var(--ink-faint); margin: 12px 0 0; line-height: 1.5; text-align: center; }
+.auth-switch { font-size: 0.84rem; color: var(--ink-muted); text-align: center; margin: 22px 0 0; }
+.auth-switch a { color: var(--accent); font-weight: 700; }
+.auth-switch a:hover { text-decoration: underline; }
+.auth-back { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600; color: var(--ink-muted); margin-bottom: 20px; }
+.auth-back:hover { color: var(--ink); }
+
+.auth-error {
+  background: var(--accent2-tint); color: var(--accent2); border-radius: var(--radius-sm); padding: 10px 12px;
+  font-size: 0.82rem; font-weight: 600; margin: 2px 0 14px; display: none;
+}
+.auth-error.show { display: block; }
+.auth-success {
+  background: var(--meeting-tint); color: var(--meeting); border-radius: var(--radius-sm); padding: 10px 12px;
+  font-size: 0.82rem; font-weight: 600; margin: 2px 0 14px; display: none;
+}
+.auth-success.show { display: block; }
+
+.auth-theme-toggle { position: relative; }
+
+@media (max-width: 480px) {
+  .auth-points li { font-size: 0.78rem; }
+}
+
+/* ---------- terms.html — plain document layout ---------- */
+.doc-shell { max-width: 720px; margin: 0 auto; padding: clamp(28px, 5vw, 64px) 20px 80px; }
+.doc-shell .auth-back { margin-bottom: 28px; }
+.doc-shell h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.6rem, 3vw, 2.1rem); letter-spacing: -0.02em; margin: 0 0 6px; }
+.doc-shell .doc-updated { font-size: 0.8rem; color: var(--ink-faint); margin: 0 0 36px; }
+.doc-shell h2 { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; margin: 32px 0 10px; }
+.doc-shell p, .doc-shell li { font-size: 0.9rem; line-height: 1.7; color: var(--ink-muted); }
+.doc-shell ul { padding-left: 20px; margin: 8px 0; }
+.doc-shell .doc-note {
+  margin-top: 44px; padding: 14px 16px; border-radius: var(--radius-sm); background: var(--surface-2);
+  border: 1px solid var(--border); font-size: 0.8rem; color: var(--ink-faint); line-height: 1.6;
+}

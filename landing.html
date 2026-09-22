@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Slotted — Know when you'll get it done</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/landing.css">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("workpulse.theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<header class="landing-nav">
+  <a class="brand" href="landing.html">
+    <svg class="slot-mark" width="24" height="24" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <path d="M38,18 L58,18 Q72,18 72,32 L72,68 Q72,82 58,82 L38,82" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M36,53 L47,65 L68,38" stroke="var(--gold)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    <span>Slotted</span>
+  </a>
+  <div class="nav-right">
+    <button class="theme-toggle" id="btn-theme-toggle" type="button" title="Toggle theme" aria-label="Toggle light/dark theme"></button>
+    <button class="nav-toggle" id="btn-nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+      <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="nav-links" id="nav-links">
+      <a class="link nav-link-section" href="#features">Features</a>
+      <a class="link nav-link-section" href="#how">How it works</a>
+      <a class="link" href="signin.html" style="font-weight: 700; color: var(--ink);">Sign in</a>
+      <a href="signup.html" style="display: inline-flex; align-items: center; font-size: 0.9rem; font-weight: 700; color: var(--accent-ink); background: var(--accent); padding: 10px 20px; border-radius: 999px;">Get started free</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow wp-fadeup" style="animation-delay:.02s;">No employer license · No calendar migration</div>
+      <h1 class="wp-fadeup" style="animation-delay:.1s;">Know exactly when you'll <span class="hl">get it done.</span></h1>
+      <p class="lede wp-fadeup" style="animation-delay:.18s;">
+        Slotted reads your fixed commitments, shifts and meetings, then finds the best
+        open slot for everything else — and tells you exactly why, in plain words.
+      </p>
+      <div class="cta-row wp-fadeup" style="animation-delay:.26s;">
+        <a class="btn-lg primary" href="signup.html">
+          Get started free
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn-lg ghost" href="#how">See how it works</a>
+      </div>
+      <p class="trust-line wp-fadeup" style="animation-delay:.32s;">No credit card · Your schedule stays private, always tied to your account only.</p>
+    </div>
+
+    <div class="hero-visual wp-fadeup" style="animation-delay:.3s;">
+      <div class="stat-card">
+        <svg width="22" height="22" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <path d="M38,18 L58,18 Q72,18 72,32 L72,68 Q72,82 58,82 L38,82" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M36,53 L47,65 L68,38" stroke="var(--gold)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+        <div class="num">12h free</div>
+        <div class="cap">left this week, after commitments and shifts</div>
+      </div>
+      <div class="best-time-card">
+        <div class="eyebrow-sm">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="currentColor"/></svg>
+          Best time
+        </div>
+        <div class="time">Tue · 2–4 PM</div>
+        <div class="task">For <b style="color:var(--ink)">Prepare Sales Deck</b> · 2h · High priority</div>
+        <ul class="why">
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Longest open block today</li>
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Matches your afternoon preference</li>
+        </ul>
+        <span class="accept">Accept this time</span>
+      </div>
+      <div class="mini-peek">
+        <div class="col"><div class="blk" style="height:26px;background:var(--fixed-tint);"></div><div class="blk" style="height:40px;background:var(--work-tint);"></div></div>
+        <div class="col"><div class="blk" style="height:44px;background:var(--fixed-tint);"></div><div class="blk" style="height:22px;border:1.5px dashed var(--accent);"></div></div>
+        <div class="col"><div class="blk" style="height:30px;background:var(--meeting-tint);"></div><div class="blk" style="height:36px;background:var(--work-tint);"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="section-head">
+      <span class="kicker">Why Slotted</span>
+      <h2>Built to answer the doubts you actually have</h2>
+    </div>
+    <div class="bento-grid">
+      <div class="feature-card featured reveal">
+        <div class="feature-icon" style="background:var(--accent);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 12.5L11 14.5L15.5 9.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <h3>Never double-booked</h3>
+          <p>Every commitment, shift and meeting gets checked before a time is ever suggested — conflicts get caught, not created.</p>
+        </div>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon" style="background:var(--accent-tint);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="var(--accent)"/></svg>
+        </div>
+        <div>
+          <h3>Always know why</h3>
+          <p>Every suggestion comes with plain reasons, never a black box.</p>
+        </div>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon" style="background:var(--accent2-tint);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="3" stroke="var(--accent2)" stroke-width="1.9"/><path d="M3 10H21M8 3V6M16 3V6" stroke="var(--accent2)" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <h3>Built around your real week</h3>
+          <p>Add your fixed schedule once. New tasks slot around it automatically.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="section-head"><h2>Three minutes, then it runs itself</h2></div>
+    <div class="steps-grid">
+      <div class="step reveal">
+        <div class="num-circle">1</div>
+        <h3>Add your fixed week</h3>
+        <p>Fixed commitments, shifts, standing meetings — the things that never move.</p>
+      </div>
+      <div class="step reveal">
+        <div class="num-circle">2</div>
+        <h3>Tell it what's next</h3>
+        <p>A task, a duration, a deadline if it has one. That's the whole form.</p>
+      </div>
+      <div class="step reveal">
+        <div class="num-circle">3</div>
+        <h3>Accept the best time</h3>
+        <p>See the top slot and why, plus alternatives — accept in one click.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta reveal">
+    <h2>Stop guessing when you'll get it done.</h2>
+    <p>Try it instantly with sample data — no account needed.</p>
+    <a class="btn-lg" href="index.html?demo=1">
+      Try the demo
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </section>
+</main>
+
+<footer class="landing-footer">
+  <div class="brand">
+    <svg width="18" height="18" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <path d="M38,18 L58,18 Q72,18 72,32 L72,68 Q72,82 58,82 L38,82" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M36,53 L47,65 L68,38" stroke="var(--gold)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    <span>Slotted</span>
+  </div>
+  <a class="link" href="signin.html">Sign in →</a>
+</footer>
+
+<script>
+  (function () {
+    function getSystemTheme() {
+      return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    function getStoredTheme() {
+      try { return localStorage.getItem("workpulse.theme"); } catch (e) { return null; }
+    }
+    function setStoredTheme(t) {
+      try { localStorage.setItem("workpulse.theme", t); } catch (e) {}
+    }
+    function sunIcon() {
+      return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 2V4.5M12 19.5V22M4.2 4.2L6 6M18 18L19.8 19.8M2 12H4.5M19.5 12H22M4.2 19.8L6 18M18 6L19.8 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    }
+    function moonIcon() {
+      return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+    }
+    var btn = document.getElementById("btn-theme-toggle");
+    function update() {
+      var effective = getStoredTheme() || getSystemTheme();
+      btn.innerHTML = effective === "dark" ? sunIcon() : moonIcon();
+      btn.title = effective === "dark" ? "Switch to light mode" : "Switch to dark mode";
+    }
+    btn.addEventListener("click", function () {
+      var current = getStoredTheme() || getSystemTheme();
+      var next = current === "dark" ? "light" : "dark";
+      setStoredTheme(next);
+      document.documentElement.setAttribute("data-theme", next);
+      update();
+    });
+    update();
+  })();
+
+  (function () {
+    var toggle = document.getElementById("btn-nav-toggle");
+    var panel = document.getElementById("nav-links");
+    if (!toggle || !panel) return;
+    function close() {
+      toggle.setAttribute("aria-expanded", "false");
+      panel.classList.remove("open");
+    }
+    toggle.addEventListener("click", function () {
+      var open = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!open));
+      panel.classList.toggle("open", !open);
+    });
+    panel.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", close);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") close();
+    });
+    document.addEventListener("click", function (e) {
+      if (!panel.classList.contains("open")) return;
+      if (panel.contains(e.target) || toggle.contains(e.target)) return;
+      close();
+    });
+  })();
+
+  (function () {
+    var els = document.querySelectorAll(".reveal");
+    if (!els.length) return;
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      els.forEach(function (el) { el.classList.add("in-view"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: "0px 0px -60px 0px" });
+    els.forEach(function (el) { io.observe(el); });
+    // Safety net: a full-page capture, crawler, or odd viewport that never fires an
+    // intersection (no user scroll) should still end up with all real content visible —
+    // this is copy people came to read, not a purely decorative effect.
+    window.setTimeout(function () {
+      els.forEach(function (el) { el.classList.add("in-view"); });
+      io.disconnect();
+    }, 2500);
+  })();
+</script>
+</body>
+</html>
